@@ -20,7 +20,9 @@ const genreMap = {
   Deckbuilder: ['deckbuilder', 'balatro', 'slay the spire'],
   Sandbox: ['sandbox', 'terraria'],
 }
-const filteredGames = computed(() => activeGenre.value === 'All' ? world.games.slice(0, 4) : world.games.filter(game => genreMap[activeGenre.value]?.some(tag => `${game.genre} ${game.title}`.toLowerCase().includes(tag))).slice(0, 4))
+const filteredGames = computed(() => activeGenre.value === 'All'
+  ? world.games.filter(game => game.underTheRadar).slice(0, 4)
+  : world.games.filter(game => genreMap[activeGenre.value]?.some(tag => `${game.genre} ${game.title}`.toLowerCase().includes(tag))).slice(0, 4))
 const news = dispatches.slice(0, 3)
 function subscribe(event) {
   const form = event.target
@@ -34,7 +36,7 @@ function subscribe(event) {
       <div class="hero-art"><div class="hero-image" role="img" aria-label="Moonstone Island Steam game artwork"></div><div class="art-label label-one">✦ &nbsp; CURRENTLY EXPLORING</div><div class="art-label label-two">PRESS START <span>▶</span></div><div class="hero-note"><span>✿</span><div><b>RADAR PICK / 001</b><small>Moonstone Island</small></div><span class="note-arrow">↗</span></div><span class="pixel-deco deco-a">✳</span><span class="pixel-deco deco-b">✦</span></div>
     </section>
     <section class="genre-strip"><div class="wrap genre-inner"><b>CHOOSE YOUR QUEST</b><div class="genre-list"><button v-for="genre in genres" :key="genre" :class="{ selected: activeGenre === genre }" @click="activeGenre = genre"><span>{{ genreIcons[genre] }}</span>{{ genre }}</button></div><RouterLink to="/games">ALL GENRES <span>→</span></RouterLink></div></section>
-    <section class="section wrap"><SectionHeading :eyebrow="`THE GAME ARCHIVE / 01—${world.games.length}`" title="Games on the" accent="radar" link="Browse all" to="/games"/><div class="game-grid"><GameCard v-for="game in filteredGames" :key="game.id" :game="game" :saved="world.saved.includes(game.id)" @toggle="world.toggleSaved(game.id)" /></div></section>
+    <section class="section wrap"><SectionHeading :eyebrow="activeGenre === 'All' ? `UNDER THE RADAR / ${world.games.filter(game => game.underTheRadar).length} PICKS` : `THE GAME ARCHIVE / ${world.games.length} GAMES`" :title="activeGenre === 'All' ? 'Hidden games on the' : 'Games on the'" accent="radar" link="Browse all" to="/games"/><div class="game-grid"><GameCard v-for="game in filteredGames" :key="game.id" :game="game" :saved="world.saved.includes(game.id)" @toggle="world.toggleSaved(game.id)" /></div></section>
     <section class="feature-band"><div class="wrap feature-inner"><div class="feature-pixel">▣</div><div><span class="eyebrow">DEVELOPER CHANNEL / OPEN</span><h2>Got a build?<br><em>Send it to the archive.</em></h2><p>Add a description and a store link. Give curious players a new game to check out.</p><RouterLink class="button light" to="/submit">Add a listing <span>↗</span></RouterLink></div><div class="feature-stamp">INSERT<br>COIN<br><b>✳</b><br>PLAY</div></div></section>
     <section class="section wrap news-section"><SectionHeading eyebrow="FROM THE PIXEL PRESS / LATEST" title="Dispatches from" accent="the frontier" link="All dispatches" to="/dispatches"/><div class="news-grid"><NewsCard v-for="story in news" :key="story.title" :story="story" /></div></section>
     <section class="newsletter wrap"><div><span class="eyebrow">TRANSMISSION INCOMING</span><h2>Good games. Low noise.</h2><p>A small weekly dispatch of indie finds and dev stories.</p></div><form @submit.prevent="subscribe"><label class="sr-only" for="email">Your email address</label><input id="email" type="email" placeholder="you@email.com" required><button type="submit">Get the dispatch <span>→</span></button></form></section>
