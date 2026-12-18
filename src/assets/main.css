@@ -43,5 +43,10 @@ body{background-color:#111610;background-image:radial-gradient(#9ec77b13 .7px,tr
 .guide-sources a{color:#c5e99b}
 @media(max-width:640px){.stardew-guide{padding:16px;margin-top:22px}.stardew-guide-body{grid-template-columns:1fr;gap:14px}.stardew-guide-body>img{position:static;max-width:460px}.stardew-guide-heading h2{font-size:10px;line-height:2}.stardew-guide-heading>p,.stardew-guide-copy p{font-size:10px}.stardew-guide-copy h3{font-size:8px}.news-summary{font-size:9px}}
 
+/* Use a higher-resolution Steam capsule and preserve the complete game title. */
+.hero-image{background-color:#101810;background-image:linear-gradient(180deg,#13190f22,#13190f22),url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1658150/capsule_616x353.jpg');background-position:center;background-size:cover,contain;background-repeat:no-repeat;image-rendering:auto}
+.player-peak{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #45543e;font:7px var(--pixel);color:#9cb58b}
+.player-peak a{font:10px var(--mono);color:#c4ec9c;white-space:nowrap}
+
 
 
